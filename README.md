@@ -1,28 +1,34 @@
-# Attendance list
+# University attendance sheet
 
-A printable A4 sign-in sheet for university classes. The Bulgarian form includes space for the course, year of study, date, room, times and instructor. Each student enters their faculty number, name and signature.
+A [single LaTeX file](attendance_list.tex) generates a Bulgarian sign-in sheet for university classes. The default layout fits **88 student entries on five A4 pages**. Each page repeats the columns for student ID, name and signature.
 
-[Open the LaTeX source](attendance_list.tex)
+The first page also has space for the course, year of study, date, room, start and end times, and instructor. The template sets the degree programme to Software Engineering.
 
-## Build
+## Build the PDF
 
-Use pdfLaTeX with Bulgarian Babel support and T2A Cyrillic fonts. On Debian or Ubuntu, the relevant packages are `texlive-latex-recommended`, `texlive-lang-cyrillic` and `cm-super`. For Overleaf, upload the source and select pdfLaTeX.
+**Overleaf** — Upload `attendance_list.tex`, select pdfLaTeX and compile.
 
-Run these commands from the repository root. The second pass lets `longtable` settle the column widths.
+**Local build** — Use pdfLaTeX with Bulgarian Babel support and T2A Cyrillic fonts. On Debian or Ubuntu, install `texlive-latex-recommended`, `texlive-lang-cyrillic` and `cm-super`. Run both passes from the repository root so `longtable` can resolve the column widths.
 
 ```sh
-pdflatex -halt-on-error attendance_list.tex
-pdflatex -halt-on-error attendance_list.tex
+pdflatex -interaction=nonstopmode -halt-on-error attendance_list.tex
+pdflatex -interaction=nonstopmode -halt-on-error attendance_list.tex
 ```
 
-Open `attendance_list.pdf`. The default form has 88 blank rows on five A4 pages. The column headings repeat on every page.
+Open `attendance_list.pdf` and select A4 when printing.
 
-## Customize
+## Adapt the form
 
-Change the row count in [attendance_list.tex](attendance_list.tex) to a positive integer.
+| Setting in [attendance_list.tex](attendance_list.tex) | What to change |
+| --- | --- |
+| `\c__att_rows_int` | Replace `88` with the number of students. |
+| `\attendanceTitle` | Update the degree programme and session details. |
+| `\attendanceHeader` | Rename the three columns. |
+
+For a class of 30, replace the existing row-count declaration with the following line.
 
 ```tex
-\int_const:Nn \c__att_rows_int {88}
+\int_const:Nn \c__att_rows_int {30}
 ```
 
-Edit `\attendanceTitle` for the degree program and session details. Edit `\attendanceHeader` for the column labels. Row generation and page breaks are automatic.
+LaTeX generates the rows and chooses the page breaks. The [build workflow](.github/workflows/verify.yml) runs both passes and checks that the PDF is nonempty on each push and pull request.
