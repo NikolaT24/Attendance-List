@@ -24,14 +24,13 @@
 
 \ExplSyntaxOn
 
-\int_new:N \l__att_rows_int
-\int_set:Nn \l__att_rows_int {88}
+\int_const:Nn \c__att_rows_int {88}
 
 \tl_new:N \g_att_table_body_tl
 
 \cs_new_protected:Nn \__att_generate_rows:{
   \tl_gclear:N \g_att_table_body_tl
-  \int_step_inline:nn { \l__att_rows_int }
+  \int_step_inline:nn { \c__att_rows_int }
   {
     \tl_gput_right:Nn \g_att_table_body_tl{ \rule{0pt}{1.1cm} & & \\ \hline }
   }
@@ -59,7 +58,7 @@
 
   \vspace{0.7cm}
 
-  За студентите от \textbf{курс на специалност}
+  За студентите от \formline{1cm} курс на специалност
   \textit{„Софтуерно инженерство“}
 
   \vspace{0.7cm}

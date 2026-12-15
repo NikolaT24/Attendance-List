@@ -1,0 +1,11 @@
+# LaTeX working files and local builds
+/.build/
+/build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.pdf
