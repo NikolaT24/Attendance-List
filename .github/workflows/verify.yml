@@ -1,0 +1,20 @@
+name: Build the attendance sheet
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live with Cyrillic fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-lang-cyrillic cm-super
+      - name: Resolve table widths in two passes
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error attendance_list.tex
+          pdflatex -interaction=nonstopmode -halt-on-error attendance_list.tex
+          test -s attendance_list.pdf
