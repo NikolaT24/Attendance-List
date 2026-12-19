@@ -15,6 +15,8 @@ pdflatex -interaction=nonstopmode -halt-on-error attendance_list.tex
 pdflatex -interaction=nonstopmode -halt-on-error attendance_list.tex
 ```
 
+**Tectonic** — Install the Liberation Serif family (on Debian or Ubuntu, `fonts-liberation`) and run `tectonic attendance_list.tex`. The Unicode engine loads the Cyrillic glyphs directly with `fontspec`.
+
 Open `attendance_list.pdf` and select A4 when printing.
 
 ## Adapt the form
