@@ -1,4 +1,3 @@
-# LaTeX working files and local builds
 /.build/
 /build/
 *.aux
