@@ -17,6 +17,8 @@ pdflatex -interaction=nonstopmode -halt-on-error attendance_list.tex
 
 **Tectonic** — Install the Liberation Serif family (on Debian or Ubuntu, `fonts-liberation`) and run `tectonic attendance_list.tex`. The Unicode engine loads the Cyrillic glyphs directly with `fontspec`.
 
+**XeLaTeX** — With Liberation Serif installed, run `xelatex -halt-on-error attendance_list.tex` twice. If `bulgarian.ldf` is missing, the template uses Babel’s `babel-bg.ini` locale on Unicode engines.
+
 Open `attendance_list.pdf` and select A4 when printing.
 
 ## Adapt the form
