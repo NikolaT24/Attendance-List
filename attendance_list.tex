@@ -7,6 +7,8 @@
 \else
   \usepackage{fontspec}
   \setmainfont{Liberation Serif}
+  % Some Unicode TeX installations provide only Babel's Bulgarian locale.
+  \IfFileExists{bulgarian.ldf}{}{\PassOptionsToPackage{provide=*}{babel}}
 \fi
 \usepackage[bulgarian]{babel}
 
